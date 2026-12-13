@@ -1,0 +1,13 @@
+{
+  "name": "sweetblog-media",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sweetblog Media digital news publication",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

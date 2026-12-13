@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071d20">
+  <meta name="description" content="{{ description or site.description }}">
+  <title>{{ title or site.name }} | Sweetblog Media</title>
+  <link rel="icon" href="/images/sweetblog-logo.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="topline"><div class="wrap topline-inner"><span>GHANA · AFRICA · THE WORLD</span><span id="today"></span><span class="top-social">Follow Sweetblog <a href="#">Instagram</a> <a href="#">Facebook</a> <a href="#">X</a></span></div></div>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Sweetblog Media home"><img src="/images/sweetblog-logo.png" alt="Sweetblog Media logo"><span class="brand-text"><b>Sweetblog</b><small>MEDIA</small></span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav"><a href="/">Home</a><a href="/category/ghana/">Ghana</a><a href="/category/politics/">Politics</a><a href="/category/business/">Business</a><a href="/category/sports/">Sports</a><a href="/category/entertainment/">Entertainment</a><a href="/category/education/">Education</a><a href="/category/lifestyle/">Lifestyle</a><a href="/category/world/">World</a></nav>
+    <button class="search-open" aria-label="Search">⌕</button>
+  </div></header>
+  <div class="search-panel" hidden><div class="wrap search-inner"><input id="site-search" type="search" placeholder="Search headlines, topics and stories…"><button id="search-button">Search</button><button class="search-close" aria-label="Close search">×</button></div><div class="wrap" id="search-results"></div></div>
+  <main>{{ content | safe }}</main>
+  <section class="newsletter"><div class="wrap newsletter-inner"><div><span class="eyebrow">THE SWEETBLOG BRIEFING</span><h2>Stories worth knowing.<br><em>Delivered to your inbox.</em></h2><p>Get the headlines and perspectives shaping Ghana and the world.</p></div><form name="newsletter" method="POST" data-netlify="true"><input type="hidden" name="form-name" value="newsletter"><input type="email" name="email" placeholder="Your email address" required><button type="submit">Subscribe <span>→</span></button><small>By subscribing, you agree to receive email updates from Sweetblog Media.</small></form></div></section>
+  <footer class="footer"><div class="wrap footer-grid"><div><a class="brand footer-brand" href="/"><img src="/images/sweetblog-logo.png" alt=""><span class="brand-text"><b>Sweetblog</b><small>MEDIA</small></span></a><p>News, stories and perspectives that matter. Reporting from Ghana to the world.</p></div><div><h4>Explore</h4><a href="/category/ghana/">Ghana</a><a href="/category/politics/">Politics</a><a href="/category/business/">Business</a><a href="/category/sports/">Sports</a></div><div><h4>More</h4><a href="/category/entertainment/">Entertainment</a><a href="/category/education/">Education</a><a href="/category/lifestyle/">Lifestyle</a><a href="/category/world/">World</a></div><div><h4>Sweetblog Media</h4><a href="/about/">About us</a><a href="mailto:news@sweetblogmedia.com">Contact</a><a href="/editorial-policy/">Editorial policy</a><a href="/admin/">Staff login</a></div></div><div class="wrap copyright"><span>© <span id="year"></span> Sweetblog Media. All rights reserved.</span><span>Independent journalism. Clear perspectives.</span></div></footer>
+  <script src="/assets/site.js" defer></script>
+</body></html>

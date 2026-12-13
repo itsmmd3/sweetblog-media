@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: Latest News
+---
+<div class="breaking"><div class="wrap breaking-inner"><span class="breaking-label"><i></i> BREAKING</span><span class="breaking-copy">Stay informed. Follow the latest developments from Ghana and around the world.</span><a href="/category/ghana/">Explore latest <b>→</b></a></div></div>
+<section class="hero wrap">
+  <div class="hero-copy"><span class="eyebrow">THE NEWSROOM</span><h1>Stories that move<br><em>the conversation.</em></h1><p>News, ideas and perspectives shaping Ghana, Africa and the world.</p><a class="button button-dark" href="#latest">Explore the latest <span>↘</span></a></div>
+  <div class="hero-art"><div class="art-orb orb-one"></div><div class="art-orb orb-two"></div><div class="art-note"><span>SB</span><b>Beyond the<br>headline.</b><small>NEWS · PEOPLE · PERSPECTIVES</small></div><div class="art-index">01 / THE DAILY EDITION</div></div>
+</section>
+<section class="wrap section" id="latest">
+  <div class="section-head"><div><span class="eyebrow">WHAT'S HAPPENING</span><h2>Latest <em>stories</em></h2></div><a class="text-link" href="/category/ghana/">View all stories →</a></div>
+  {% set posts = collections.posts %}
+  {% if posts.length %}
+  <div class="lead-grid">
+    {% for post in posts.slice(0,1) %}
+    <a class="lead-card" href="{{ post.url }}"><div class="image-frame">{% if post.data.image %}<img src="{{ post.data.image }}" alt="{{ post.data.image_alt or post.data.title }}">{% else %}<div class="image-placeholder"><span>SB / FEATURED</span></div>{% endif %}<span class="image-tag">{{ post.data.category }}</span></div><div class="lead-meta">{{ post.date | dateDisplay }} · {{ post.data.author or "Sweetblog Desk" }}</div><h3>{{ post.data.title }}</h3><p>{{ post.data.excerpt }}</p><span class="read-link">Read story →</span></a>
+    {% endfor %}
+    <div class="side-stories">{% for post in posts.slice(1,4) %}<a class="side-story" href="{{ post.url }}"><div class="side-thumb">{% if post.data.image %}<img src="{{ post.data.image }}" alt="">{% else %}<span>SB</span>{% endif %}</div><div><span class="category">{{ post.data.category }}</span><h3>{{ post.data.title }}</h3><small>{{ post.date | dateDisplay }}</small></div></a>{% endfor %}</div>
+  </div>
+  {% else %}
+  <div class="empty-state"><div class="empty-mark">SB</div><h3>Your newsroom starts here.</h3><p>New stories will appear here when you publish them from the Sweetblog dashboard.</p><a class="button button-dark" href="/admin/">Open publishing dashboard →</a></div>
+  {% endif %}
+</section>
+<section class="dark-band"><div class="wrap dark-band-inner"><div><span class="eyebrow">MORE THAN THE HEADLINES</span><h2>Every story has<br><em>another side.</em></h2></div><p>From the decisions shaping public life to the culture, people and ideas moving us forward — explore the stories that matter.</p></div></section>
+<section class="wrap section categories-section"><div class="section-head"><div><span class="eyebrow">EXPLORE THE NEWSROOM</span><h2>Find your <em>focus.</em></h2></div></div><div class="category-grid">
+{% for item in [{"name":"Ghana","slug":"ghana","num":"01","desc":"The stories shaping our nation."},{"name":"Politics","slug":"politics","num":"02","desc":"Power, policy and public affairs."},{"name":"Business","slug":"business","num":"03","desc":"Markets, money and enterprise."},{"name":"Sports","slug":"sports","num":"04","desc":"The action, the people, the game."},{"name":"Entertainment","slug":"entertainment","num":"05","desc":"Music, film and creative culture."},{"name":"Education","slug":"education","num":"06","desc":"Learning, campuses and opportunity."},{"name":"Lifestyle","slug":"lifestyle","num":"07","desc":"Culture, people and everyday living."},{"name":"World","slug":"world","num":"08","desc":"A wider view of global events."}] %}
+<a class="category-tile" href="/category/{{ item.slug }}/"><span>{{ item.num }}</span><h3>{{ item.name }}</h3><p>{{ item.desc }}</p><b>Explore →</b></a>
+{% endfor %}
+</div></section>

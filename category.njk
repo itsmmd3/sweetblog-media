@@ -1,0 +1,11 @@
+---
+layout: base.njk
+pagination:
+  data: collections.categoryPages
+  size: 1
+  alias: categoryPage
+permalink: "/category/{{ categoryPage.slug }}/index.html"
+eleventyComputed:
+  title: "{{ categoryPage.name }}"
+---
+<section class="wrap section category-page"><a class="back-link" href="/">← Home</a><span class="eyebrow">SWEETBLOG NEWSROOM</span><h1>{{ categoryPage.name }} <em>stories</em></h1><p class="category-intro">Reporting, updates and perspectives from {{ categoryPage.name | lower }}.</p><div class="story-grid">{% for post in collections.posts %}{% if post.data.categorySlug == categoryPage.slug %}<a class="story-card" href="{{ post.url }}"><div class="story-image">{% if post.data.image %}<img src="{{ post.data.image }}" alt="">{% else %}<span>SB / {{ categoryPage.name | upper }}</span>{% endif %}</div><small>{{ post.date | dateDisplay }} · {{ post.data.category }}</small><h3>{{ post.data.title }}</h3><p>{{ post.data.excerpt }}</p><b>Read story →</b></a>{% endif %}{% endfor %}</div></section>
